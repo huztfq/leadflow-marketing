@@ -778,6 +778,106 @@ textarea.mk-input {
   color: var(--signal-deep);
 }
 
+/* Waitlist thank-you modal */
+
+.mk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(15, 39, 68, 0.45);
+  backdrop-filter: blur(2px);
+  animation: mk-modal-rise 160ms ease both;
+}
+
+.mk-modal {
+  display: flex;
+  width: 100%;
+  max-width: 26rem;
+  flex-direction: column;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 30px 80px rgba(15, 39, 68, 0.28);
+  overflow: hidden;
+}
+
+.mk-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.mk-modal-eyebrow {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mk-modal-title {
+  margin-top: 0.15rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mk-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.4rem 1.25rem 1.5rem;
+}
+
+.mk-icon-btn {
+  display: flex;
+  height: 1.9rem;
+  width: 1.9rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.mk-icon-btn:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.mk-waitlist-success-icon {
+  display: flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--signal-soft);
+  color: var(--signal-deep);
+}
+
+@keyframes mk-modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Footer */
 
 .mk-footer {
