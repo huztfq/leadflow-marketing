@@ -3,6 +3,7 @@ import { DM_Sans, Fraunces } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SITE_URL, pageMeta } from "@/lib/seo";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -15,28 +16,19 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://leadflow.inferaform.com";
+const home = pageMeta({
+  title: "Leadflow · Design outreach with us",
+  description:
+    "Leadflow by Inferaform plans your outreach in plain English, enriches Apollo leads, sends the sequence, and surfaces replies worth acting on.",
+  path: "/",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  ...home,
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Leadflow · Design outreach with us",
     template: "%s · Leadflow",
-  },
-  description:
-    "Leadflow by Inferaform plans your outreach in plain English, enriches Apollo leads, sends the sequence, and surfaces replies worth acting on.",
-  openGraph: {
-    title: "Leadflow · Design outreach with us",
-    description:
-      "Chat with Leadflow to plan a sequence, approve it once, then let it enrich leads, send outreach, and triage replies.",
-    siteName: "Leadflow",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Leadflow · Design outreach with us",
-    description:
-      "Chat with Leadflow to plan a sequence, approve it once, then let it enrich leads, send outreach, and triage replies.",
   },
 };
 

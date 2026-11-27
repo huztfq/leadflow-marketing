@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import {
   ApolloIcon,
@@ -9,11 +10,12 @@ import {
   TeamIcon,
 } from "@/components/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Features",
   description:
     "Studio, Apollo enrichment, campaigns, inbox AI, calendar sync, and team tools — everything Leadflow runs for your outreach pipeline.",
-};
+  path: "/features",
+});
 
 const FEATURES = [
   {

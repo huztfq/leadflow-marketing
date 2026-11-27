@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
+import { BLOG_POSTS } from "@/lib/blog-posts";
+import { pageMeta, blogPosting, ldJson } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 
-export const metadata: Metadata = {
+const post = BLOG_POSTS.find((p) => p.slug === "from-apollo-search-to-booked-call")!;
+
+export const metadata: Metadata = pageMeta({
   title: "From Apollo search to booked call: a full Leadflow run-through",
   description:
     "A walkthrough of one anonymized private-beta campaign, from the first plain-English brief to the reply that became a booked call.",
-};
+  path: "/blog/from-apollo-search-to-booked-call",
+  article: { publishedTime: post.date },
+});
 
 export default function PostPage() {
   return (
     <article className="mk-section">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={ldJson(blogPosting({ title: post.title, description: String(metadata.description), slug: post.slug, date: post.date }))}
+      />
       <div className="mk-container">
         <div className="mx-auto max-w-2xl">
           <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--signal-deep)]">

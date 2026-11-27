@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ldJson, organization, softwareApp } from "@/lib/seo";
 import {
   ApolloIcon,
   ArrowRightIcon,
@@ -55,6 +56,7 @@ const QUOTES = [
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson([organization, softwareApp])} />
       <section className="mk-hero">
         <div className="mk-hero-dots" aria-hidden />
         <div className="mk-container">

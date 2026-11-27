@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
+import { BLOG_POSTS } from "@/lib/blog-posts";
+import { pageMeta, blogPosting, ldJson } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 
-export const metadata: Metadata = {
+const post = BLOG_POSTS.find((p) => p.slug === "plain-english-outreach-planning")!;
+
+export const metadata: Metadata = pageMeta({
   title: "Why we designed Leadflow around a chat, not a query builder",
   description:
     "Filter builders optimize for people who already know exactly what they want. Here's why Leadflow starts with a conversation instead.",
-};
+  path: "/blog/plain-english-outreach-planning",
+  article: { publishedTime: post.date },
+});
 
 export default function PostPage() {
   return (
     <article className="mk-section">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={ldJson(blogPosting({ title: post.title, description: String(metadata.description), slug: post.slug, date: post.date }))}
+      />
       <div className="mk-container">
         <div className="mx-auto max-w-2xl">
           <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--signal-deep)]">

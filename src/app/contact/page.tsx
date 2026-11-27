@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { WaitlistForm } from "@/components/waitlist-form";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact",
   description: "Join the Leadflow private beta waitlist or reach the Inferaform team directly.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

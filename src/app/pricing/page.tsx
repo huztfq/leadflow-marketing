@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CheckIcon } from "@/components/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Pricing",
   description: "Illustrative Leadflow pricing — Starter, Growth, and Scale plans with Apollo and AI credit framing.",
-};
+  path: "/pricing",
+});
 
 const TIERS = [
   {

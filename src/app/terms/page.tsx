@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Terms of service",
   description: "Terms of service for the Leadflow private beta, by Inferaform.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

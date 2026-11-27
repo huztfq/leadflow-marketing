@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Blog",
   description: "Notes from Inferaform on building Leadflow and running outreach that actually gets replies.",
-};
+  path: "/blog",
+});
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });

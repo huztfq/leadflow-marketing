@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy policy",
   description: "How Inferaform collects, uses, and protects data for Leadflow.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

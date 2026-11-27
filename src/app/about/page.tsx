@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About",
   description: "Inferaform builds Leadflow — the story behind a chat-guided outreach pipeline.",
-};
+  path: "/about",
+});
 
 const VALUES = [
   {
